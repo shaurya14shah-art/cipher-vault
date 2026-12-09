@@ -1,0 +1,6 @@
+#!/usr/bin/expect
+set timeout 45
+spawn npx -y surge . ciphervault-secure-sandbox-2026.surge.sh
+expect "email:" { send "ciphervault_admin_99@example.com\r" }
+expect "password:" { send "CipherVault2026!\r" }
+expect eof
